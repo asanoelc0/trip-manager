@@ -1,0 +1,190 @@
+.timeline {
+  display: flex;
+  width: 100%;
+}
+
+.date-column {
+  flex: 0 0 84px;
+  display: flex;
+  flex-direction: column;
+  touch-action: none;
+  cursor: ns-resize;
+}
+
+.date-gutter {
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--ion-color-step-100, #f0f0f0);
+
+  &.ruler-spacer {
+    height: 20px;
+    border-bottom: 1px solid var(--ion-color-step-200, #e0e0e0);
+  }
+
+  &.today {
+    background: var(--ion-color-warning-tint, #fff6d6);
+    color: var(--ion-color-warning-shade, #b8860b);
+  }
+
+  &.peek {
+    background: var(--ion-color-step-100, #e8e8e8);
+    color: var(--ion-color-medium);
+    cursor: pointer;
+  }
+}
+
+.content-column {
+  flex: 1;
+  min-width: 0;
+  cursor: grab;
+  touch-action: pan-x;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.hours {
+  position: relative;
+  height: 20px;
+  border-bottom: 1px solid var(--ion-color-step-200, #e0e0e0);
+}
+
+/* Smartphone widths: keep the 0-24h axis, but only show 12h worth at once and
+   let the user swipe/scroll horizontally to see the rest, instead of
+   squeezing all 24h into the narrow viewport. */
+@media (max-width: 480px) {
+  .content-column {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* Hide the scrollbar track (persistent on Windows/md-mode browsers) while keeping
+       wheel/touch/drag scrolling itself fully functional. */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* legacy Edge */
+
+    &::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Chromium Edge */
+    }
+  }
+
+  .hours,
+  .day-rows {
+    min-width: 200%;
+  }
+}
+
+.hour-mark {
+  position: absolute;
+  font-size: 10px;
+  color: var(--ion-color-medium);
+  transform: translateX(-50%);
+}
+
+.day-rows {
+  display: flex;
+  flex-direction: column;
+
+  &.slide-up {
+    animation: slideUp 0.22s ease;
+  }
+  &.slide-down {
+    animation: slideDown 0.22s ease;
+  }
+}
+
+.track {
+  position: relative;
+  border-bottom: 1px solid var(--ion-color-step-100, #f0f0f0);
+}
+
+.track.today {
+  background: var(--ion-color-warning-tint, #fff6d6);
+}
+
+.track.peek {
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--ion-color-step-100, #e8e8e8);
+}
+
+.peek-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  ion-icon {
+    font-size: 18px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.block {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--ion-color-primary, #3880ff);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.3;
+  padding: 2px 4px;
+  overflow: hidden;
+  opacity: 0.88;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+
+  &.type-hotel {
+    background: var(--entry-hotel-color);
+  }
+
+  &.type-transport {
+    background: var(--entry-transport-color);
+  }
+
+  &.type-sightseeing {
+    background: var(--entry-sightseeing-color);
+  }
+
+  &.type-dining {
+    background: var(--entry-dining-color);
+  }
+}
+
+.block-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--ion-color-medium);
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(16px);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-16px);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,5 @@
+<ion-button fill="clear" (click)="openSwitcher($event)">
+  <ion-icon slot="start" name="airplane-outline"></ion-icon>
+  {{ tripStore.activeTrip()?.name || '旅行未作成' }}
+  <ion-icon slot="end" name="chevron-down-outline"></ion-icon>
+</ion-button>

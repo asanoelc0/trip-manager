@@ -1,0 +1,5 @@
+<ion-list>
+  <ion-item button *ngFor="let t of entryTypeOrder" (click)="choose(t)" [color]="t === selected ? 'light' : undefined">
+    <span class="type-badge" [ngClass]="'type-' + t">{{ entryTypeLabels[t] }}</span>
+  </ion-item>
+</ion-list>

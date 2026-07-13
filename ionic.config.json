@@ -1,0 +1,7 @@
+{
+  "name": "trip-manager",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

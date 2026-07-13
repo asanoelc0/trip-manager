@@ -1,0 +1,69 @@
+.entry-form {
+  display: block;
+}
+
+.time-row,
+.amount-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.date-fields {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  width: 100%;
+
+  ion-select {
+    --padding-start: 4px;
+    --padding-end: 4px;
+    max-width: 88px;
+  }
+}
+
+.time-item,
+.amount-item,
+.currency-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.time-sep {
+  padding-top: 20px;
+  color: var(--ion-color-medium);
+}
+
+.reference-row,
+.note-row {
+  border: 1px solid var(--ion-color-step-100, #f0f0f0);
+  border-radius: 8px;
+  margin: 8px 16px;
+  padding: 4px 0 8px;
+}
+
+.reference-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px 8px;
+}
+
+.file-name {
+  font-size: 12px;
+  color: var(--ion-color-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.error-note {
+  display: block;
+  padding: 8px 16px;
+}
+
+.form-actions {
+  padding: 16px;
+}

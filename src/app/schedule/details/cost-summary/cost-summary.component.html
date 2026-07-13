@@ -1,0 +1,28 @@
+<div class="summary" *ngIf="!loading; else loadingTpl">
+  <ion-note class="rate-note" *ngIf="rateCache">
+    為替レート: {{ rateCache.fetchedAt | date: 'M/d HH:mm' }} 時点
+  </ion-note>
+  <ion-note color="warning" class="rate-note" *ngIf="!rateCache">
+    為替レートを取得できませんでした(オフライン等)。{{ homeCurrency }}建ての予定のみ集計しています。
+  </ion-note>
+
+  <div class="total-card">
+    <div class="total-label">全予定の合計({{ homeCurrency }}換算)</div>
+    <div class="total-value">{{ sumOf(allLines) | number }} {{ homeCurrency }}</div>
+  </div>
+
+  <div class="total-card">
+    <div class="total-label">フィルターの合計({{ homeCurrency }}換算)</div>
+    <div class="total-value">{{ sumOf(filteredLines) | number }} {{ homeCurrency }}</div>
+  </div>
+
+  <ion-note color="warning" class="unresolved-note" *ngIf="unresolvedCountOf(allLines) > 0">
+    レート未取得のため集計から除外した予定が{{ unresolvedCountOf(allLines) }}件あります。
+  </ion-note>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="loading">
+    <ion-spinner></ion-spinner>
+  </div>
+</ng-template>

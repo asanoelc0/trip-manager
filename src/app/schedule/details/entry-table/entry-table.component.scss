@@ -1,0 +1,28 @@
+h2 {
+  font-weight: 600;
+
+  &.type-hotel {
+    color: var(--entry-hotel-color);
+  }
+  &.type-transport {
+    color: var(--entry-transport-color);
+  }
+  &.type-sightseeing {
+    color: var(--entry-sightseeing-color);
+  }
+  &.type-dining {
+    color: var(--entry-dining-color);
+  }
+}
+
+.reference-chips {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.empty-label {
+  color: var(--ion-color-medium);
+  padding: 24px 0;
+}

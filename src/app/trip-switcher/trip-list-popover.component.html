@@ -1,0 +1,26 @@
+<ion-list>
+  <ion-item
+    button
+    *ngFor="let trip of tripStore.trips()"
+    (click)="selectTrip(trip)"
+    [color]="trip.id === tripStore.activeTripId() ? 'light' : undefined"
+  >
+    <ion-icon
+      *ngIf="trip.id === tripStore.activeTripId()"
+      slot="start"
+      name="checkmark-outline"
+      color="primary"
+    ></ion-icon>
+    <ion-label [class.ion-margin-start]="trip.id !== tripStore.activeTripId()">
+      <h3>{{ trip.name }}</h3>
+      <p>{{ trip.startDate }} 〜 {{ trip.endDate }}</p>
+    </ion-label>
+    <ion-button slot="end" fill="clear" (click)="editTrip(trip, $event)">
+      <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+    </ion-button>
+  </ion-item>
+  <ion-item button (click)="addTrip()">
+    <ion-icon slot="start" name="add-outline" color="primary"></ion-icon>
+    <ion-label color="primary">新しい旅行を作成</ion-label>
+  </ion-item>
+</ion-list>

@@ -1,0 +1,92 @@
+<div class="timeline" (wheel)="onWheel($event)">
+  <div
+    class="date-column"
+    (touchstart)="onGutterTouchStart($event)"
+    (touchmove)="onGutterTouchMove($event)"
+    (touchend)="onGutterTouchEnd()"
+  >
+    <span class="date-gutter ruler-spacer"></span>
+    <span
+      class="date-gutter"
+      *ngFor="let row of rows"
+      [class.today]="row.isToday"
+      [style.height.px]="row.heightPx"
+    >
+      {{ row.dayLabel }}
+    </span>
+    <span
+      class="date-gutter peek"
+      *ngIf="showExpandHint"
+      [style.height.px]="expandHintHeightPx"
+      (click)="expandRequested.emit()"
+    ></span>
+    <span
+      class="date-gutter peek"
+      *ngIf="showCollapseHint"
+      [style.height.px]="baseRowHeightPx"
+      (click)="collapseRequested.emit()"
+    ></span>
+  </div>
+
+  <div
+    class="content-column"
+    (pointerdown)="onContentPointerDown($event)"
+    (pointermove)="onContentPointerMove($event)"
+    (pointerup)="onContentPointerUp($event)"
+    (pointercancel)="onContentPointerUp($event)"
+  >
+    <div class="hours">
+      <span *ngFor="let h of hourMarks" class="hour-mark" [style.left.%]="(h / 24) * 100">{{ h }}</span>
+    </div>
+
+    <div class="day-rows" [class.slide-up]="slideClass === 'slide-up'" [class.slide-down]="slideClass === 'slide-down'">
+      <div
+        class="track"
+        *ngFor="let row of rows"
+        [class.today]="row.isToday"
+        [style.height.px]="row.heightPx"
+        (dblclick)="onRowDoubleClick(row.date, $event)"
+      >
+        <div
+          class="block"
+          *ngFor="let block of row.blocks"
+          [class.type-hotel]="block.type === 'hotel'"
+          [class.type-transport]="block.type === 'transport'"
+          [class.type-sightseeing]="block.type === 'sightseeing'"
+          [class.type-dining]="block.type === 'dining'"
+          [style.left.%]="block.leftPct"
+          [style.width.%]="block.widthPct"
+          [style.top.px]="block.topPx"
+          [style.height.px]="block.heightPx"
+          (click)="$event.stopPropagation(); entryClick.emit(block.entry)"
+        >
+          <span class="block-title">{{ block.displayTitle }}</span>
+        </div>
+      </div>
+
+      <div
+        class="track peek"
+        *ngIf="showExpandHint"
+        [style.height.px]="expandHintHeightPx"
+        (click)="expandRequested.emit()"
+      >
+        <div class="peek-overlay">
+          <ion-icon name="chevron-down-outline"></ion-icon>
+        </div>
+      </div>
+
+      <div
+        class="track peek"
+        *ngIf="showCollapseHint"
+        [style.height.px]="baseRowHeightPx"
+        (click)="collapseRequested.emit()"
+      >
+        <div class="peek-overlay">
+          <ion-icon name="chevron-up-outline"></ion-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty" *ngIf="!rows.length">表示する日付がありません</div>
+</div>

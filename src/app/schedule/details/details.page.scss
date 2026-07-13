@@ -1,0 +1,28 @@
+.filter-bar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.filter-mode-select {
+  max-width: 140px;
+}
+
+.type-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.type-filter-label {
+  font-size: 12px;
+  color: var(--ion-color-medium);
+}
+
+.type-badge {
+  cursor: pointer;
+  font-size: 14px;
+  padding: 6px 14px;
+}

@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <app-trip-header></app-trip-header>
+    </ion-buttons>
+    <ion-title>詳細</ion-title>
+  </ion-toolbar>
+
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="segment">
+      <ion-segment-button value="table">
+        <ion-label>一覧</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="cost">
+        <ion-label>費用</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+
+</ion-header>
+
+<ion-content>
+  <div class="filter-bar">
+    <ion-select
+      label="フィルター"
+      labelPlacement="stacked"
+      [(ngModel)]="filterMode"
+      interface="popover"
+      fill="outline"
+      class="filter-mode-select"
+    >
+      <ion-select-option value="all">すべて</ion-select-option>
+      <ion-select-option value="date">日付</ion-select-option>
+      <ion-select-option value="type">種類</ion-select-option>
+    </ion-select>
+
+    <ion-select
+      *ngIf="filterMode === 'date'"
+      [(ngModel)]="filterDate"
+      label="日付"
+      labelPlacement="stacked"
+      placeholder="日付を選択"
+      interface="popover"
+      fill="outline"
+    >
+      <ion-select-option *ngFor="let d of availableDates" [value]="d">{{ d }}</ion-select-option>
+    </ion-select>
+
+    <div class="type-filter" *ngIf="filterMode === 'type'">
+      <div class="type-filter-label">種類</div>
+      <button type="button" class="type-badge" [ngClass]="'type-' + filterType" (click)="openTypeFilter($event)">
+        {{ entryTypeLabels[filterType] }}
+      </button>
+    </div>
+  </div>
+
+  <app-entry-table *ngIf="segment === 'table'" [entries]="filteredEntries" (rowClick)="openEntry($event)"></app-entry-table>
+
+  <app-cost-summary
+    *ngIf="segment === 'cost'"
+    [allEntries]="entries"
+    [filteredEntries]="filteredEntries"
+    [homeCurrency]="tripStore.activeTrip()?.homeCurrency || 'JPY'"
+  ></app-cost-summary>
+</ion-content>

@@ -1,0 +1,20 @@
+<div class="next-plan-card" *ngIf="entry; else empty">
+  <div class="eyebrow">次の予定</div>
+  <div
+    class="type-badge"
+    [class.type-hotel]="entry.type === 'hotel'"
+    [class.type-transport]="entry.type === 'transport'"
+    [class.type-sightseeing]="entry.type === 'sightseeing'"
+    [class.type-dining]="entry.type === 'dining'"
+  >
+    {{ typeLabel }}
+  </div>
+  <div class="title">{{ entry.title }}</div>
+  <div class="time">{{ entry.date }}　{{ entry.startTime }}〜{{ entry.endTime }}</div>
+</div>
+<ng-template #empty>
+  <div class="next-plan-card empty">
+    <div class="eyebrow">次の予定</div>
+    <div class="title">予定はありません</div>
+  </div>
+</ng-template>

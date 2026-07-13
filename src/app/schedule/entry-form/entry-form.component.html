@@ -1,0 +1,107 @@
+<form [formGroup]="form" class="entry-form">
+  <ion-item>
+    <ion-select label="種類" labelPlacement="stacked" formControlName="type" interface="popover">
+      <ion-select-option *ngFor="let t of entryTypeOrder" [value]="t">{{ entryTypeLabels[t] }}</ion-select-option>
+    </ion-select>
+  </ion-item>
+
+  <ion-item *ngIf="isOther">
+    <ion-input label="種類名" labelPlacement="stacked" formControlName="typeLabel" placeholder="例: レンタカー"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-input label="予定名" labelPlacement="stacked" formControlName="title" placeholder="例: 美ら海水族館"></ion-input>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-label position="stacked">日付</ion-label>
+    <div class="date-fields">
+      <ion-select formControlName="dateYear" interface="popover" class="year-select">
+        <ion-select-option *ngFor="let y of yearOptions" [value]="y">{{ y }}年</ion-select-option>
+      </ion-select>
+      <ion-select formControlName="dateMonth" interface="popover" class="month-select">
+        <ion-select-option *ngFor="let m of monthOptions" [value]="m">{{ m }}月</ion-select-option>
+      </ion-select>
+      <ion-select formControlName="dateDay" interface="popover" class="day-select">
+        <ion-select-option *ngFor="let d of dayOptions" [value]="d">{{ d }}日</ion-select-option>
+      </ion-select>
+    </div>
+  </ion-item>
+
+  <div class="time-row">
+    <ion-item class="time-item">
+      <ion-input label="開始時刻" labelPlacement="stacked" type="time" formControlName="startTime"></ion-input>
+    </ion-item>
+    <span class="time-sep">〜</span>
+    <ion-item class="time-item">
+      <ion-input label="終了時刻" labelPlacement="stacked" type="time" formControlName="endTime"></ion-input>
+    </ion-item>
+  </div>
+
+  <div class="amount-row">
+    <ion-item class="amount-item">
+      <ion-input label="金額" labelPlacement="stacked" type="number" inputmode="decimal" formControlName="amount"></ion-input>
+    </ion-item>
+    <ion-item class="currency-item">
+      <ion-select label="通貨" labelPlacement="stacked" formControlName="currency" interface="popover">
+        <ion-select-option *ngFor="let c of currencyOptions" [value]="c">{{ c }}</ion-select-option>
+      </ion-select>
+    </ion-item>
+  </div>
+
+  <ion-list-header>
+    <ion-label>参考</ion-label>
+    <ion-button fill="clear" size="small" (click)="addReference()">
+      <ion-icon slot="start" name="add-outline"></ion-icon>
+      追加
+    </ion-button>
+  </ion-list-header>
+
+  <div formArrayName="references">
+    <div class="reference-row" *ngFor="let refGroup of references.controls; let i = index" [formGroupName]="i">
+      <ion-item>
+        <ion-input label="参考名" labelPlacement="stacked" formControlName="label" placeholder="例: 領収書 / Map"></ion-input>
+      </ion-item>
+      <div class="reference-file">
+        <ion-button size="small" fill="outline" (click)="fileInput.click()">
+          ファイルを選択
+        </ion-button>
+        <input #fileInput type="file" accept="image/*,.pdf" hidden (change)="onReferenceFileSelected(i, $event)" />
+        <span class="file-name" *ngIf="refGroup.get('fileName')?.value as fn">{{ fn }}</span>
+        <ion-button size="small" fill="clear" color="danger" (click)="removeReference(i)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+    </div>
+  </div>
+
+  <ion-list-header>
+    <ion-label>note</ion-label>
+    <ion-button fill="clear" size="small" (click)="addNote()">
+      <ion-icon slot="start" name="add-outline"></ion-icon>
+      追加
+    </ion-button>
+  </ion-list-header>
+
+  <div formArrayName="notes">
+    <div class="note-row" *ngFor="let noteGroup of notes.controls; let i = index" [formGroupName]="i">
+      <ion-item>
+        <ion-input label="タイトル" labelPlacement="stacked" formControlName="title" placeholder="例: メモ"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-textarea label="内容" labelPlacement="stacked" formControlName="body" rows="3" autoGrow="true"></ion-textarea>
+      </ion-item>
+      <ion-button size="small" fill="clear" color="danger" (click)="removeNote(i)">
+        <ion-icon slot="start" name="trash-outline"></ion-icon>
+        このnoteを削除
+      </ion-button>
+    </div>
+  </div>
+
+  <ion-note color="danger" *ngIf="errorMessage" class="error-note">{{ errorMessage }}</ion-note>
+
+  <div class="form-actions">
+    <ion-button expand="block" [disabled]="saving" (click)="submit()">{{ entry ? '保存する' : '追加する' }}</ion-button>
+    <ion-button *ngIf="entry" expand="block" fill="clear" (click)="cancel()">キャンセル</ion-button>
+  </div>
+</form>

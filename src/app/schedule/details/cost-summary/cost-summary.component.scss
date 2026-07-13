@@ -1,0 +1,38 @@
+.summary {
+  padding: 16px;
+}
+
+.rate-note {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.total-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--ion-color-step-50, #f8f8f8);
+  margin-bottom: 12px;
+}
+
+.total-label {
+  font-size: 12px;
+  color: var(--ion-color-medium);
+}
+
+.total-value {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.unresolved-note {
+  display: block;
+  margin-top: 8px;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}

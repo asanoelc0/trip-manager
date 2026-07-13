@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <app-trip-header></app-trip-header>
+    </ion-buttons>
+    <ion-title>タイムライン</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="presentTimelineInfo()">
+        <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [(ngModel)]="segment">
+      <ion-segment-button value="timeline">
+        <ion-label>タイムライン</ion-label>
+      </ion-segment-button>
+      <ion-segment-button value="input">
+        <ion-label>入力</ion-label>
+      </ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ng-container *ngIf="segment === 'timeline'">
+    <app-next-plan-card [entry]="nextEntry"></app-next-plan-card>
+
+    <app-timeline-graph
+      [days]="displayedDays"
+      [entries]="entries"
+      [todayDate]="todayDate"
+      [showExpandHint]="!fullDisplay"
+      [showCollapseHint]="fullDisplay"
+      (entryClick)="openEntry($event)"
+      (slotClick)="onSlotClick($event)"
+      (daysStep)="onDaysStep($event)"
+      (expandRequested)="expandToFullDisplay()"
+      (collapseRequested)="collapseToWindowed()"
+    ></app-timeline-graph>
+
+    <ion-button expand="block" class="ion-margin add-entry-button" (click)="addNewEntry()">
+      <ion-icon slot="start" name="add-outline"></ion-icon>
+      予定を追加
+    </ion-button>
+  </ng-container>
+
+  <ng-container *ngIf="segment === 'input'">
+    <app-entry-form
+      *ngIf="tripId"
+      [tripId]="tripId"
+      [entry]="null"
+      [defaultDate]="newEntryDefaultDate"
+      [defaultStartTime]="newEntryDefaultStartTime"
+      (saved)="onEntrySaved($event)"
+      (cancelled)="onEntryCancelled()"
+    ></app-entry-form>
+  </ng-container>
+</ion-content>

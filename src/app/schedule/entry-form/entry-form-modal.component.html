@@ -1,0 +1,21 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ entry ? '予定を編集' : '予定を追加' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onCancelled()">閉じる</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <app-entry-form
+    [entry]="entry"
+    [tripId]="tripId"
+    (saved)="onSaved($event)"
+    (cancelled)="onCancelled()"
+  ></app-entry-form>
+
+  <ion-button *ngIf="entry" expand="block" fill="outline" color="danger" class="ion-margin" (click)="onDelete()">
+    この予定を削除
+  </ion-button>
+</ion-content>
