@@ -89,6 +89,9 @@ export class TimelineGraphComponent {
 
   @Input() todayDate = '';
 
+  /** id of the entry shown on the "次の予定" card, if any; its block gets a shadow highlight. */
+  @Input() nextEntryId: string | null = null;
+
   /**
    * When true (standard/windowed display active), shows the "switch to full display" hint
    * below the last visible day. This is a plain button — it no longer previews the next

@@ -30,6 +30,7 @@
       [days]="displayedDays"
       [entries]="entries"
       [todayDate]="todayDate"
+      [nextEntryId]="nextEntry?.id ?? null"
       [showExpandHint]="!fullDisplay"
       [showCollapseHint]="fullDisplay"
       (entryClick)="openEntry($event)"

@@ -39,6 +39,11 @@ export class TimelinePage {
     });
   }
 
+  /** Ionicのタブはページを破棄せず保持するため、他タブから戻るたびに「タイムライン」セグメントへ戻す。 */
+  ionViewWillEnter(): void {
+    this.segment = 'timeline';
+  }
+
   get tripId(): string | null {
     return this.tripStore.activeTripId();
   }

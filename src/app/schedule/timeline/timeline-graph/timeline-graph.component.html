@@ -54,6 +54,7 @@
           [class.type-transport]="block.type === 'transport'"
           [class.type-sightseeing]="block.type === 'sightseeing'"
           [class.type-dining]="block.type === 'dining'"
+          [class.next-entry]="block.entry.id === nextEntryId"
           [style.left.%]="block.leftPct"
           [style.width.%]="block.widthPct"
           [style.top.px]="block.topPx"
