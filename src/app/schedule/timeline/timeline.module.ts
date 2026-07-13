@@ -9,9 +9,18 @@ import { TimelineGraphComponent } from './timeline-graph/timeline-graph.componen
 import { TimelinePageRoutingModule } from './timeline-routing.module';
 import { TimelinePage } from './timeline.page';
 import { TripSwitcherModule } from '../../trip-switcher/trip-switcher.module';
+import { TimezoneSwitcherModule } from '../timezone-switcher/timezone-switcher.module';
 
 @NgModule({
-  imports: [CommonModule, FormsModule, IonicModule, EntryFormModule, TripSwitcherModule, TimelinePageRoutingModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    IonicModule,
+    EntryFormModule,
+    TripSwitcherModule,
+    TimezoneSwitcherModule,
+    TimelinePageRoutingModule,
+  ],
   declarations: [TimelinePage, TimelineGraphComponent, NextPlanCardComponent],
 })
 export class TimelinePageModule {}

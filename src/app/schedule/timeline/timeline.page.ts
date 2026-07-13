@@ -4,6 +4,7 @@ import { eachDayOfInterval, format, parseISO } from 'date-fns';
 import { EntryFormModalComponent } from '../entry-form/entry-form-modal.component';
 import { PlanEntry } from '../../core/models/plan-entry.model';
 import { TripStoreService } from '../../core/services/trip-store.service';
+import { nowInOffset } from '../../core/utils/timezone.util';
 
 const WINDOW_SIZE = 3;
 
@@ -18,7 +19,6 @@ export class TimelinePage {
 
   fullDisplay = false;
   windowStart = 0;
-  todayDate = format(new Date(), 'yyyy-MM-dd');
 
   newEntryDefaultDate?: string;
   newEntryDefaultStartTime?: string;
@@ -30,13 +30,10 @@ export class TimelinePage {
     private modalCtrl: ModalController,
     private alertCtrl: AlertController,
   ) {
-    // Recompute "today" only on launch or when the tab regains visibility
-    // after a date rollover — not on a high-frequency timer.
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        this.todayDate = format(new Date(), 'yyyy-MM-dd');
-      }
-    });
+    // "今日"はgetterなので通常のAngular変更検知のたびに再評価される。zone.jsはaddEventListener
+    // 経由のコールバックでも変更検知を走らせるため、バックグラウンドタブが復帰した際の
+    // 日付またぎも(高頻度タイマーを使わずに)反映される。
+    document.addEventListener('visibilitychange', () => {});
   }
 
   /** Ionicのタブはページを破棄せず保持するため、他タブから戻るたびに「タイムライン」セグメントへ戻す。 */
@@ -48,18 +45,24 @@ export class TimelinePage {
     return this.tripStore.activeTripId();
   }
 
+  /** 表示タイムゾーンで変換された予定一覧。 */
   get entries(): PlanEntry[] {
-    return this.tripStore.entries();
+    return this.tripStore.displayEntries();
   }
 
   get sortedEntries(): PlanEntry[] {
     return [...this.entries].sort((a, b) => `${a.date}T${a.startTime}`.localeCompare(`${b.date}T${b.startTime}`));
   }
 
-  /** 現在時刻以降で最も近い予定。次の予定カードに表示する。 */
+  /** 表示タイムゾーン基準の「今日」の日付。タイムゾーン未設定なら端末ローカル時刻。 */
+  get todayDate(): string {
+    return this.now().date;
+  }
+
+  /** 現在時刻(表示タイムゾーン基準)以降で最も近い予定。次の予定カードに表示する。 */
   get nextEntry(): PlanEntry | null {
-    const now = new Date();
-    const nowKey = `${format(now, 'yyyy-MM-dd')}T${format(now, 'HH:mm')}`;
+    const now = this.now();
+    const nowKey = `${now.date}T${now.time}`;
     return this.sortedEntries.find((e) => `${e.date}T${e.startTime}` >= nowKey) ?? null;
   }
 
@@ -119,11 +122,12 @@ export class TimelinePage {
     this.segment = 'input';
   }
 
-  /** タイムライン上の予定ブロックをタップ: 編集モーダルを開く。 */
+  /** タイムライン上の予定ブロックをタップ: 編集モーダルを開く(表示変換前の生データを渡す)。 */
   async openEntry(entry: PlanEntry): Promise<void> {
+    const raw = this.tripStore.entries().find((e) => e.id === entry.id) ?? entry;
     const modal = await this.modalCtrl.create({
       component: EntryFormModalComponent,
-      componentProps: { entry, tripId: this.tripId },
+      componentProps: { entry: raw, tripId: this.tripId },
     });
     await modal.present();
     const { data, role } = await modal.onWillDismiss<PlanEntry>();
@@ -151,5 +155,14 @@ export class TimelinePage {
     this.newEntryDefaultDate = undefined;
     this.newEntryDefaultStartTime = undefined;
     this.segment = 'timeline';
+  }
+
+  private now(): { date: string; time: string } {
+    const tz = this.tripStore.timezones().find((t) => t.id === this.tripStore.displayTimezoneId());
+    if (!tz) {
+      const now = new Date();
+      return { date: format(now, 'yyyy-MM-dd'), time: format(now, 'HH:mm') };
+    }
+    return nowInOffset(tz.offsetMinutes);
   }
 }

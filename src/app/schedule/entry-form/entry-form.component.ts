@@ -4,7 +4,9 @@ import { Subscription } from 'rxjs';
 import { EntryType, PlanEntry, PlanNote, PlanReference } from '../../core/models/plan-entry.model';
 import { AttachmentService } from '../../core/services/attachment.service';
 import { generateId } from '../../core/services/id.util';
+import { TripStoreService } from '../../core/services/trip-store.service';
 import { CURRENCY_OPTIONS, ENTRY_TYPE_LABELS, ENTRY_TYPE_ORDER } from '../../core/utils/entry-type.const';
+import { formatOffset } from '../../core/utils/timezone.util';
 
 interface ReferenceFormControls {
   id: FormControl<string>;
@@ -64,6 +66,7 @@ export class EntryFormComponent implements OnChanges, OnDestroy {
     endTime: this.fb.control('', Validators.required),
     amount: this.fb.control<number | null>(null),
     currency: this.fb.control('JPY'),
+    timezoneId: this.fb.control<string | null>(null),
     references: this.fb.array<ReferenceForm>([]),
     notes: this.fb.array<NoteForm>([]),
   });
@@ -76,6 +79,7 @@ export class EntryFormComponent implements OnChanges, OnDestroy {
   constructor(
     private fb: NonNullableFormBuilder,
     private attachmentService: AttachmentService,
+    readonly tripStore: TripStoreService,
   ) {
     this.subscriptions.add(this.form.controls.dateYear.valueChanges.subscribe(() => this.clampDay()));
     this.subscriptions.add(this.form.controls.dateMonth.valueChanges.subscribe(() => this.clampDay()));
@@ -107,6 +111,10 @@ export class EntryFormComponent implements OnChanges, OnDestroy {
 
   get isOther(): boolean {
     return this.form.controls.type.value === 'other';
+  }
+
+  formatOffset(offsetMinutes: number): string {
+    return formatOffset(offsetMinutes);
   }
 
   addReference(): void {
@@ -183,6 +191,7 @@ export class EntryFormComponent implements OnChanges, OnDestroy {
         endTime: value.endTime,
         amount: value.amount ?? undefined,
         currency: value.currency || undefined,
+        timezoneId: value.timezoneId ?? undefined,
         references,
         notes,
         createdAt: this.entry?.createdAt ?? now,
@@ -219,6 +228,7 @@ export class EntryFormComponent implements OnChanges, OnDestroy {
         endTime: this.entry.endTime,
         amount: this.entry.amount ?? null,
         currency: this.entry.currency ?? 'JPY',
+        timezoneId: this.entry.timezoneId ?? this.tripStore.displayTimezoneId(),
       });
       for (const ref of this.entry.references) {
         this.references.push(this.buildReferenceGroup(ref));
@@ -238,6 +248,7 @@ export class EntryFormComponent implements OnChanges, OnDestroy {
         endTime: '',
         amount: null,
         currency: 'JPY',
+        timezoneId: this.tripStore.displayTimezoneId(),
       });
     }
   }

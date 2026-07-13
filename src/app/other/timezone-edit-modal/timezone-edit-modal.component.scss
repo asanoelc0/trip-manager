@@ -1,0 +1,15 @@
+.offset-fields {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.sign-select {
+  max-width: 60px;
+}
+
+.hour-select,
+.minute-select {
+  max-width: 100px;
+}

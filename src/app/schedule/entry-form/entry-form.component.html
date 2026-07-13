@@ -28,6 +28,19 @@
     </div>
   </ion-item>
 
+  <ion-item *ngIf="tripStore.timezones().length; else noTimezoneHint">
+    <ion-select label="タイムゾーン" labelPlacement="stacked" formControlName="timezoneId" interface="popover">
+      <ion-select-option *ngFor="let tz of tripStore.timezones()" [value]="tz.id">
+        {{ tz.name }}({{ formatOffset(tz.offsetMinutes) }})
+      </ion-select-option>
+    </ion-select>
+  </ion-item>
+  <ng-template #noTimezoneHint>
+    <ion-note class="ion-padding-start timezone-hint" color="medium">
+      「その他」タブでタイムゾーンを追加すると、予定ごとに記録タイムゾーンを選べます。
+    </ion-note>
+  </ng-template>
+
   <div class="time-row">
     <ion-item class="time-item">
       <ion-input label="開始時刻" labelPlacement="stacked" type="time" formControlName="startTime"></ion-input>

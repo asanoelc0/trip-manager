@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <app-trip-header></app-trip-header>
+    </ion-buttons>
+    <ion-title>その他</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list-header>
+    <ion-label>タイムゾーン</ion-label>
+    <ion-button fill="clear" size="small" (click)="addTimezone()">
+      <ion-icon slot="start" name="add-outline"></ion-icon>
+      追加
+    </ion-button>
+  </ion-list-header>
+
+  <ion-list>
+    <ion-item
+      button
+      *ngFor="let tz of tripStore.timezones()"
+      (click)="selectAsDisplay(tz)"
+      [color]="tz.id === tripStore.displayTimezoneId() ? 'light' : undefined"
+    >
+      <ion-icon
+        *ngIf="tz.id === tripStore.displayTimezoneId()"
+        slot="start"
+        name="checkmark-circle"
+        color="primary"
+      ></ion-icon>
+      <ion-label [class.ion-margin-start]="tz.id !== tripStore.displayTimezoneId()">
+        <h3>{{ tz.name }}</h3>
+        <p>UTC{{ formatOffset(tz.offsetMinutes) }}</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" (click)="editTimezone(tz, $event)">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button slot="end" fill="clear" color="danger" (click)="deleteTimezone(tz, $event)">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+
+    <ion-item *ngIf="!tripStore.timezones().length" lines="none">
+      <ion-label class="ion-text-wrap" color="medium"> タイムゾーンが未登録です。「追加」から作成してください。 </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-note class="ion-padding hint" color="medium">
+    タップしたタイムゾーンが、日程・詳細画面の表示タイムゾーンになります。
+  </ion-note>
+</ion-content>

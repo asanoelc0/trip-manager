@@ -44,8 +44,9 @@ export class DetailsPage {
     return this.tripStore.activeTripId();
   }
 
+  /** 表示タイムゾーンで変換された予定一覧。 */
   get entries(): PlanEntry[] {
-    return [...this.tripStore.entries()].sort((a, b) =>
+    return [...this.tripStore.displayEntries()].sort((a, b) =>
       `${a.date}T${a.startTime}`.localeCompare(`${b.date}T${b.startTime}`),
     );
   }
@@ -64,10 +65,12 @@ export class DetailsPage {
     return this.entries;
   }
 
+  /** 表の行をタップ: 編集モーダルを開く(表示変換前の生データを渡す)。 */
   async openEntry(entry: PlanEntry): Promise<void> {
+    const raw = this.tripStore.entries().find((e) => e.id === entry.id) ?? entry;
     const modal = await this.modalCtrl.create({
       component: EntryFormModalComponent,
-      componentProps: { entry, tripId: this.tripId },
+      componentProps: { entry: raw, tripId: this.tripId },
     });
     await modal.present();
     const { data, role } = await modal.onWillDismiss<PlanEntry>();

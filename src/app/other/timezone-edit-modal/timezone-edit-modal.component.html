@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{ timezone ? 'タイムゾーンを編集' : '新しいタイムゾーン' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cancel()">閉じる</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding" [formGroup]="form">
+  <ion-item>
+    <ion-input label="名前" labelPlacement="stacked" formControlName="name" placeholder="例: 日本 / ハワイ"></ion-input>
+  </ion-item>
+
+  <ion-item lines="none">
+    <ion-label position="stacked">UTCオフセット</ion-label>
+    <div class="offset-fields">
+      <ion-select formControlName="sign" interface="popover" class="sign-select">
+        <ion-select-option value="+">+</ion-select-option>
+        <ion-select-option value="-">-</ion-select-option>
+      </ion-select>
+      <ion-select formControlName="hours" interface="popover" class="hour-select">
+        <ion-select-option *ngFor="let h of hourOptions" [value]="h">{{ h }}時間</ion-select-option>
+      </ion-select>
+      <ion-select formControlName="minutes" interface="popover" class="minute-select">
+        <ion-select-option *ngFor="let m of minuteOptions" [value]="m">{{ m }}分</ion-select-option>
+      </ion-select>
+    </div>
+  </ion-item>
+
+  <ion-button expand="block" class="ion-margin-top" (click)="save()">保存</ion-button>
+</ion-content>

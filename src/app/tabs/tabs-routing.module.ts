@@ -16,6 +16,10 @@ const routes: Routes = [
         loadChildren: () => import('../schedule/details/details.module').then((m) => m.DetailsPageModule),
       },
       {
+        path: 'other',
+        loadChildren: () => import('../other/other.module').then((m) => m.OtherPageModule),
+      },
+      {
         path: '',
         redirectTo: '/tabs/timeline',
         pathMatch: 'full',

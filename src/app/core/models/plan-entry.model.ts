@@ -25,6 +25,7 @@ export interface PlanEntry {
   endTime: string; // HH:mm
   amount?: number;
   currency?: string; // 'JPY' | 'USD' | ...
+  timezoneId?: string; // TripTimezone.id — この時刻を記録したタイムゾーン。未設定=表示タイムゾーンと同一とみなす
   references: PlanReference[];
   notes: PlanNote[];
   createdAt: string;
