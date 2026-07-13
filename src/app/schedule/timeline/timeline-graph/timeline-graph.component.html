@@ -8,7 +8,7 @@
     <span class="date-gutter ruler-spacer"></span>
     <span
       class="date-gutter"
-      *ngFor="let row of rows"
+      *ngFor="let row of rows; trackBy: trackByDate"
       [class.today]="row.isToday"
       [style.height.px]="row.heightPx"
     >
@@ -42,14 +42,14 @@
     <div class="day-rows" [class.slide-up]="slideClass === 'slide-up'" [class.slide-down]="slideClass === 'slide-down'">
       <div
         class="track"
-        *ngFor="let row of rows"
+        *ngFor="let row of rows; trackBy: trackByDate"
         [class.today]="row.isToday"
         [style.height.px]="row.heightPx"
         (dblclick)="onRowDoubleClick(row.date, $event)"
       >
         <div
           class="block"
-          *ngFor="let block of row.blocks"
+          *ngFor="let block of row.blocks; trackBy: trackByEntryId"
           [class.type-hotel]="block.type === 'hotel'"
           [class.type-transport]="block.type === 'transport'"
           [class.type-sightseeing]="block.type === 'sightseeing'"
@@ -60,7 +60,8 @@
           [style.height.px]="block.heightPx"
           (click)="$event.stopPropagation(); entryClick.emit(block.entry)"
         >
-          <span class="block-title">{{ block.displayTitle }}</span>
+          <span class="block-type">{{ block.typeLabel }}</span>
+          <span class="block-title">{{ block.entry.title }}</span>
         </div>
       </div>
 

@@ -155,7 +155,18 @@
   }
 }
 
+.block-type {
+  font-size: 9px;
+  font-weight: 700;
+  opacity: 0.85;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .block-title {
+  line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { EntryType, PlanEntry } from '../../../core/models/plan-entry.model';
 import { formatDayLabel } from '../../../core/utils/day-label.util';
-import { formatEntryDisplayTitle } from '../../../core/utils/entry-display.util';
+import { formatEntryTypeLabel } from '../../../core/utils/entry-display.util';
 
 export interface TimelineBlock {
   entry: PlanEntry;
@@ -10,7 +10,7 @@ export interface TimelineBlock {
   topPx: number;
   heightPx: number;
   type: EntryType;
-  displayTitle: string;
+  typeLabel: string;
 }
 
 export interface TimelineDayRow {
@@ -163,6 +163,22 @@ export class TimelineGraphComponent {
     this.touchAccum = 0;
   }
 
+  /**
+   * `days`/`entries` are recomputed getters upstream (e.g. `displayedDays` does a fresh
+   * `.slice()` every change-detection cycle), so `rows`/`blocks` get new array/object
+   * references far more often than the underlying data actually changes. Without trackBy,
+   * *ngFor would tear down and recreate the row/block DOM nodes on every such cycle — and if
+   * that happens to land between a pointerdown and pointerup on a block, the browser's
+   * native click never fires because mousedown/mouseup no longer target the same element.
+   */
+  trackByDate(_index: number, row: TimelineDayRow): string {
+    return row.date;
+  }
+
+  trackByEntryId(_index: number, block: TimelineBlock): string {
+    return block.entry.id;
+  }
+
   /** ダブルタップ/ダブルクリックした位置の時刻を初期値として新規予定を追加する。単発タップでは何もしない。 */
   onRowDoubleClick(date: string, event: MouseEvent): void {
     const target = event.currentTarget as HTMLElement;
@@ -181,12 +197,11 @@ export class TimelineGraphComponent {
   onContentPointerDown(event: PointerEvent): void {
     if (event.pointerType !== 'mouse') return;
     const target = event.currentTarget as HTMLElement;
-    try {
-      target.setPointerCapture(event.pointerId);
-    } catch {
-      // If capture is rejected for any reason, dragging still works — it just loses the
-      // safety net for the cursor leaving the element/window mid-drag.
-    }
+    // Deliberately do NOT capture the pointer here. Pointer Capture retargets the
+    // eventual native "click" event to the capturing element instead of whatever the
+    // user actually clicked — capturing unconditionally on every mousedown silently
+    // broke clicks on blocks/rows. Capture is requested later, only once a real drag
+    // is confirmed (see onContentPointerMove).
     this.dragScrollEl = target;
     this.dragPointerId = event.pointerId;
     this.dragStartX = event.clientX;
@@ -201,13 +216,20 @@ export class TimelineGraphComponent {
     const dx = event.clientX - this.dragStartX;
     const dy = event.clientY - this.dragStartY;
 
-    // Below the threshold, do nothing at all — leave scrollLeft/preventDefault untouched
-    // so an ordinary click/double-click on a block or row still fires normally.
+    // Below the threshold, do nothing at all — leave scrollLeft/preventDefault/capture
+    // untouched so an ordinary click/double-click on a block or row still fires normally.
     if (!this.dragAxis) {
       if (Math.abs(dx) < DRAG_THRESHOLD_PX && Math.abs(dy) < DRAG_THRESHOLD_PX) return;
       this.dragAxis = Math.abs(dx) > Math.abs(dy) ? 'horizontal' : 'vertical';
       if (this.dragAxis === 'vertical') {
         this.dragStartY = event.clientY;
+      }
+      // Now that this is confirmed to be a genuine drag (not a click), capture the
+      // pointer so the gesture survives the cursor leaving the element/window.
+      try {
+        this.dragScrollEl.setPointerCapture(event.pointerId);
+      } catch {
+        // Capture is a robustness nicety; dragging still works without it.
       }
     }
 
@@ -268,7 +290,7 @@ export class TimelineGraphComponent {
         widthPct: Math.max(((endMin - startMin) / 1440) * 100, 1),
         topPx: Math.min(lane, MAX_STACK_LANES) * STACK_OFFSET_PX,
         type: entry.type,
-        displayTitle: formatEntryDisplayTitle(entry),
+        typeLabel: formatEntryTypeLabel(entry),
       });
     }
 
