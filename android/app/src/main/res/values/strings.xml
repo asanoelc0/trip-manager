@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">trip-manager</string>
+    <string name="title_activity_main">trip-manager</string>
+    <string name="package_name">com.tripmanager.app</string>
+    <string name="custom_url_scheme">com.tripmanager.app</string>
+</resources>
